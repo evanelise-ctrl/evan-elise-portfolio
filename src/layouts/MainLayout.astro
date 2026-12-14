@@ -46,8 +46,22 @@ const mailtoHref = `mailto:${contactEmail}`;
 
 				<div style="display: flex; gap: 32px; flex-wrap: wrap; align-items: center;">
 					<a href="/#featured-work" style="color: white; text-decoration: none; font-weight: 900; text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; opacity: 0.6; transition: opacity 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">Work</a>
-					<a href={mailtoHref} style="color: white; text-decoration: none; font-weight: 900; text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; opacity: 0.6; transition: opacity 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">Email</a>
+					<a id="footer-email" href={mailtoHref} data-email={contactEmail} title={contactEmail} style="color: white; text-decoration: none; font-weight: 900; text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; opacity: 0.6; transition: opacity 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">Email</a>
 				</div>
+				<script>
+					// mailto: silently does nothing when no mail app is configured,
+					// so also copy the address and show feedback.
+					const link = document.getElementById('footer-email');
+					link?.addEventListener('click', () => {
+						const email = link.dataset.email;
+						if (!email || !navigator.clipboard) return;
+						navigator.clipboard.writeText(email).then(() => {
+							const original = link.textContent;
+							link.textContent = 'Copied ' + email;
+							setTimeout(() => { link.textContent = original; }, 2500);
+						}).catch(() => {});
+					});
+				</script>
 			</div>
 
 			<div style="max-width: 1400px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.05); color: rgba(255,255,255,0.3); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;">
